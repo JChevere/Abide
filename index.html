@@ -27205,7 +27205,7 @@ A.wdRetry=function(){WD.err={};render();};
 
 /* ===== Cross references: Treasury of Scripture Knowledge via OpenBible.info (CC BY) ===== */
 var XR={b:{},err:{}};
-try{Object.assign(ES,{"CROSS-REFS":"REFERENCIAS","Cross references":"Referencias cruzadas","Other verses that speak to this one. Tap a verse to read it in its chapter.":"Otros versículos que hablan de este. Toca un versículo para leerlo en su capítulo.","Opening cross references…":"Abriendo referencias cruzadas…","Cross references need an internet connection the first time.":"Las referencias cruzadas necesitan conexión a internet la primera vez.","No cross references for this verse.":"No hay referencias cruzadas para este versículo.","Cross references from OpenBible.info (CC BY), built mainly on the Treasury of Scripture Knowledge (19th century, public domain). Most-used links first.":"Referencias cruzadas de OpenBible.info (CC BY), basadas sobre todo en el Tesoro del Conocimiento Bíblico (siglo XIX, dominio público). Primero los enlaces más usados.","See the original words":"Ver las palabras originales","See cross references":"Ver referencias cruzadas"});}catch(e){}
+try{Object.assign(ES,{"CROSS-REFS":"REFERENCIAS","Cross references":"Referencias cruzadas","Other verses that speak to this one. Tap a verse to read it here.":"Otros versículos que hablan de este. Toca un versículo para leerlo aquí.","Opening cross references…":"Abriendo referencias cruzadas…","Cross references need an internet connection the first time.":"Las referencias cruzadas necesitan conexión a internet la primera vez.","No cross references for this verse.":"No hay referencias cruzadas para este versículo.","Cross references from OpenBible.info (CC BY), built mainly on the Treasury of Scripture Knowledge (19th century, public domain). Most-used links first.":"Referencias cruzadas de OpenBible.info (CC BY), basadas sobre todo en el Tesoro del Conocimiento Bíblico (siglo XIX, dominio público). Primero los enlaces más usados.","See the original words":"Ver las palabras originales","See cross references":"Ver referencias cruzadas"});}catch(e){}
 function xrBook(b){if(XR.b[b]&&XR.b[b]!=='l')return XR.b[b];if(XR.b[b]==='l')return null;XR.b[b]='l';delete XR.err[b];
  wdGet('xref/'+b+'.json').then(function(d){XR.b[b]=d;if(V.name==='vxref')render();}).catch(function(){delete XR.b[b];XR.err[b]=1;if(V.name==='vxref')render();});return null;}
 function xrParse(r){var m=r.match(/^(\w+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/);if(!m)return null;return {b:m[1],c:+m[2],v:+m[3],c2:m[4]?+m[4]:+m[2],v2:m[5]?+m[5]:+m[3]};}
@@ -27213,7 +27213,7 @@ function xrLabel(x){var n=T(bookName(x.b)[1])+' '+x.c+':'+x.v;if(x.c2!==x.c)n+='
 function xrText(x){var t=[],c=x.c,v=x.v,k=0;while(k<3){var s=wdText(x.b,c,v);if(!s)break;t.push(s);k++;if(c===x.c2&&v>=x.v2)break;v++;if(!wdText(x.b,c,v)){c++;v=1;}if(c>x.c2)break;}var more=!(c===x.c2&&v>=x.v2)&&k>=3;return t.join(' ')+(more?' …':'');}
 function vVXref(){var b=V.p.b,c=+V.p.c,n=+V.p.n,ref=chapName(b,c)+':'+n;
  var top=wdTop('<button class="icon-btn flat" data-a="openCh" data-b="'+esc(b)+'" data-c="'+c+'" data-v="'+n+'" aria-label="'+T('Back')+'">'+ic(I.back,{w:2})+'</button>',T('Cross references'));
- var head='<div class="stack gap6"><span class="small" style="font-weight:800;color:var(--accent);letter-spacing:.4px">'+esc(ref)+'</span><h1 class="serif" style="font-size:26px;font-weight:800;margin:0;line-height:1.1">'+T('Cross references')+'</h1><p class="serif wd-verse">'+esc(wdText(b,c,n))+'</p><span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it in its chapter.')+'</span></div>';
+ var head='<div class="stack gap6"><span class="small" style="font-weight:800;color:var(--accent);letter-spacing:.4px">'+esc(ref)+'</span><h1 class="serif" style="font-size:26px;font-weight:800;margin:0;line-height:1.1">'+T('Cross references')+'</h1><p class="serif wd-verse">'+esc(wdText(b,c,n))+'</p><span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it here.')+'</span></div>';
  var d=xrBook(b);
  if(!d)return '<div class="stack gap14">'+top+head+(XR.err[b]?'<section class="pf-sec"><p class="bg-p">'+T('Cross references need an internet connection the first time.')+'</p><button class="btn" data-a="xrRetry">'+T('Try again')+'</button></section>':libWait(T('Opening cross references…')))+'</div>';
  var L=((d[c]||{})[n]||[]).map(xrParse).filter(Boolean);
@@ -27266,10 +27266,37 @@ A.xrMode=function(t){S.xrMode=t.dataset.m;save();render();};
   if(mod){var mv=mdVerse(b,c,n);if(mv){var o='<p class="serif wd-verse">'+esc(wdText(b,c,n))+'</p>';var k=h.indexOf(o);if(k>=0)h=h.slice(0,k)+'<p class="serif wd-verse">'+esc(mv)+'</p>'+h.slice(k+o.length);}}
   var orig=LANG()==='es'?'RV1909':(typeof enTr==='function'?enTr():'KJV'),modn=LANG()==='es'?'BES':'BSB';
   var seg='<div class="md-seg" role="group" aria-label="'+T('Read in:')+'"><button class="'+(mod?'':'on')+'" data-a="xrMode" data-m="orig" aria-pressed="'+(!mod)+'">'+T('Original')+' · '+orig+'</button><button class="'+(mod?'on':'')+'" data-a="xrMode" data-m="mod" aria-pressed="'+mod+'">'+T('Modern')+' · '+modn+'</button></div>';
-  var m='<span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it in its chapter.')+'</span>',i=h.indexOf(m);if(i>=0)h=h.slice(0,i+m.length)+seg+h.slice(i+m.length);
+  var m='<span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it here.')+'</span>',i=h.indexOf(m);if(i>=0)h=h.slice(0,i+m.length)+seg+h.slice(i+m.length);
   if(mod){var j=h.lastIndexOf('<p class="small muted wd-credit">');if(j>=0)h=h.slice(0,j)+'<p class="small muted wd-credit">'+T('Modern English: Berean Standard Bible (public domain).')+'</p>'+h.slice(j);}
   return h;};
  var st=document.createElement('style');st.textContent='.md-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EEF3E6;margin-top:6px;align-self:flex-start}.md-seg button{border:none;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;background:transparent;color:#3D5A36;cursor:pointer}.md-seg button.on{background:#3D5A36;color:#FBF6EF}[data-theme=dark] .md-seg{background:#2C3626}[data-theme=dark] .md-seg button{color:#CFE0C3}[data-theme=dark] .md-seg button.on{background:#A8C49B;color:#1F2418}';document.head.appendChild(st);
+})();
+
+/* ===== Verse peek: tap a Bible reference to read it in a small card, without leaving the page ===== */
+var PK=null;
+try{Object.assign(ES,{"Read the chapter":"Leer el capítulo","Close":"Cerrar"});}catch(e){}
+try{REFSKIP+=',.pk-sheet';}catch(e){}
+function pkText(b,c,v,v2,mod){var out=[],n=0;for(var i=v;i<=v2&&n<8;i++,n++){var t=mod?mdVerse(b,c,i):wdText(b,c,i);if(t===null)return null;if(!t)break;out.push((v2>v?'<sup class="pk-n">'+i+'</sup>':'')+esc(t));}return out.join(' ')+(v2-v>=8?' …':'');}
+function pkRender(){if(!PK)return;var p=PK,mod=mdMode()==='mod',b=p.b,c=p.c,v=p.v,v2=p.v2||p.v;
+ var t=pkText(b,c,v,v2,mod);if(t===null){t=pkText(b,c,v,v2,false)||'';}
+ var ref=T(bookName(b)[1])+' '+c+':'+v+(v2>v?'–'+v2:'');
+ var orig=LANG()==='es'?'RV1909':(typeof enTr==='function'?enTr():'KJV'),modn=LANG()==='es'?'BES':'BSB';
+ overlay.innerHTML='<div class="scrim" data-a="pkClose"><section class="sheet pk-sheet" role="dialog" aria-modal="true" aria-label="'+esc(ref)+'" data-stop="1"><span class="grab" aria-hidden="true"></span>'+
+  '<div class="row between" style="align-items:center;gap:8px"><span class="pk-ref">'+esc(ref)+'</span><div class="md-seg" style="margin:0"><button class="'+(mod?'':'on')+'" data-a="pkMode" data-m="orig">'+orig+'</button><button class="'+(mod?'on':'')+'" data-a="pkMode" data-m="mod">'+modn+'</button></div></div>'+
+  '<p class="serif pk-t">'+t+'</p>'+
+  '<div class="row gap8" style="flex-wrap:wrap"><button class="btn btn-accent sm" data-a="pkGo">'+T('Read the chapter')+'</button><button class="btn btn-ghost sm" data-a="pkXref">'+T('Cross references')+'</button><button class="btn btn-ghost sm" data-a="pkClose">'+T('Close')+'</button></div></section></div>';}
+function pkOpen(b,c,v,v2){PK={b:b,c:+c,v:+v,v2:+(v2||v)};if(mdMode()==='mod')mdBook(b);pkRender();}
+A.pkClose=function(t,e){if(e&&e.target&&e.target.closest&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;PK=null;overlay.innerHTML='';};
+A.pkMode=function(t){S.xrMode=t.dataset.m;save();if(S.xrMode==='mod'&&PK)mdBook(PK.b);pkRender();if(V.name==='vxref')render();};
+A.pkGo=function(){var p=PK;PK=null;overlay.innerHTML='';if(p)go('reader',{b:p.b,c:p.c,v:p.v});};
+A.pkXref=function(){var p=PK;PK=null;overlay.innerHTML='';if(p){go('vxref',{b:p.b,c:p.c,n:p.v});window.scrollTo(0,0);}};
+(function(){
+ /* modern text arriving later redraws an open card */
+ var _mb=mdBook;mdBook=function(b){var r=_mb(b);if(r===null&&PK&&PK.b===b){var k=mdLang()+'/'+b,n=0;(function w(){if(MD.b[k]&&MD.b[k]!=='l'){if(PK&&PK.b===b)pkRender();return;}if(++n<60)setTimeout(w,150);})();}return r;};
+ /* cross-reference rows carry their full range */
+ var _x=vVXref;vVXref=function(){var h=_x.apply(this,arguments);return h.replace(/<button class="xr-row" data-a="openCh" data-b="(\w+)" data-c="(\d+)" data-v="(\d+)">(<b class="xr-ref">[^<]*?(?:–(\d+)(?::(\d+))?)?<\/b>)/g,function(m,b,c,v,lab,a1,a2){var v2=(a1&&!a2)?a1:v;return '<button class="xr-row" data-a="openCh" data-b="'+b+'" data-c="'+c+'" data-v="'+v+'" data-v2="'+v2+'">'+lab;});};
+ document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.bref,.xr-row,.cn-vb');if(!t||t.closest('.pk-sheet'))return;var d=t.dataset;if(!d.b||!d.c||!d.v)return;var v2=d.v2;if(!v2){var mm=(t.textContent||'').match(/:\s*(\d+)\s*[–-]\s*(\d+)\s*$/);if(mm&&+mm[2]>+mm[1])v2=mm[2];}e.preventDefault();e.stopPropagation();pkOpen(d.b,d.c,d.v,v2);},true);
+ var st=document.createElement('style');st.textContent='.pk-sheet{gap:12px!important}.pk-ref{font-weight:800;color:var(--accent);font-size:15px}.pk-t{font-size:19px;line-height:1.55;margin:0;max-height:46vh;overflow:auto}.pk-n{font-size:11px;font-weight:800;color:#3D5A36;margin-right:2px}[data-theme=dark] .pk-n{color:#A8C49B}';document.head.appendChild(st);
 })();
 
 
