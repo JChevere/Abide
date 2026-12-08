@@ -27299,6 +27299,21 @@ A.pkXref=function(){var p=PK;PK=null;overlay.innerHTML='';if(p){go('vxref',{b:p.
  var st=document.createElement('style');st.textContent='.pk-sheet{gap:12px!important}.pk-ref{font-weight:800;color:var(--accent);font-size:15px}.pk-t{font-size:19px;line-height:1.55;margin:0;max-height:46vh;overflow:auto}.pk-n{font-size:11px;font-weight:800;color:#3D5A36;margin-right:2px}[data-theme=dark] .pk-n{color:#A8C49B}';document.head.appendChild(st);
 })();
 
+/* ===== Parallel reading: the original text with a modern version under each verse ===== */
+try{Object.assign(ES,{"Modern":"Moderna"});}catch(e){}
+function parOn(){try{return !!S.bible.par;}catch(e){return false;}}
+A.parTog=function(){S.bible.par=!parOn();save();render();};
+(function(){
+ var _v=vReader;vReader=function(){var h=_v.apply(this,arguments),on=parOn(),lab=LANG()==='es'?'BES':'BSB';
+  var chip='<button class="chip" style="flex:none;font-weight:700;gap:6px;'+(on?'box-shadow:inset 0 0 0 2px #3D5A36;background:#EEF3E6':'')+'" data-a="parTog" aria-pressed="'+on+'">'+ic('<path d="M4 6h7M4 10h7M4 14h7M13 6h7M13 10h7M13 14h7M4 18h16"/>',{s:15,w:2})+T('Modern')+' · '+lab+'</button>';
+  var m='data-a="jwTog"',i=h.indexOf(m);if(i<0)return h;var e=h.indexOf('</button>',i)+9;return h.slice(0,e)+chip+h.slice(e);};
+ var _r=rRender;rRender=function(){_r.apply(this,arguments);if(!parOn()||!R)return;var box=el('rdr');if(!box)return;var b=R.b,c=R.c,d=mdBook(b);
+  if(!d){var k=mdLang()+'/'+b,n=0;(function w(){if(MD.b[k]&&MD.b[k]!=='l'){if(R&&R.b===b&&+R.c===+c&&V.name==='reader')rRender();return;}if(++n<80)setTimeout(w,150);})();return;}
+  var ch=d[c]||{};[].forEach.call(box.querySelectorAll('p.vs'),function(p){var v=R.verses[+p.dataset.i];if(!v||p.querySelector('.par-m'))return;var t=ch[v.n];if(!t)return;var s=document.createElement('span');s.className='par-m';s.textContent=t;p.appendChild(s);});
+  if(!box.querySelector('.par-key')){var k2=document.createElement('p');k2.className='small par-key';k2.textContent=LANG()==='es'?'Debajo de cada versículo: La Biblia en Español Sencillo (CC BY 4.0, AudioBiblia.org / Irma Flores).':'Under each verse: Berean Standard Bible (public domain).';box.insertBefore(k2,box.firstChild);}};
+ var st=document.createElement('style');st.textContent='.par-m{display:block;margin:4px 0 2px;padding-left:10px;border-left:3px solid #C9D8BC;font-family:DM Sans,DMSansFallback,system-ui,sans-serif;font-size:.8em;line-height:1.5;color:#4A5A40}.par-key{font-family:DM Sans,DMSansFallback,system-ui,sans-serif;color:var(--muted);margin:0 0 10px}[data-theme=dark] .par-m{color:#B9CBAE;border-color:#3E4A36}';document.head.appendChild(st);
+})();
+
 
 applyLang();
 render();
