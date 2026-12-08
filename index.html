@@ -722,6 +722,7 @@ function render(){
   else if(n==='libsearch'){h=vLibSearch();tabs='bible';}
   else if(n==='vwords'){h=vVWords();tabs='bible';}
   else if(n==='lexword'){h=vLexWord();tabs='bible';}
+  else if(n==='vxref'){h=vVXref();tabs='bible';}
   else if(n==='pstudy'){h=vPStudy();tabs='bible';}
   else if(n==='medals'){h=vMedals();tabs='home';}
   else if(n==='visions'){h=vVisions();tabs='bible';}
@@ -27200,6 +27201,36 @@ A.wdRetry=function(){WD.err={};render();};
  var _l=navLabel;navLabel=function(e){try{if(e&&e.name==='vwords')return chapName(e.p.b,+e.p.c)+':'+e.p.n;if(e&&e.name==='lexword')return T('Word')+' '+wdNum(e.p.s);}catch(x){}return _l(e);};
  var _n=navHl;navHl=function(n){return n==='vwords'||n==='lexword'?'bible':_n(n);};
  var st=document.createElement('style');st.textContent='.wd-verse{font-size:17px;line-height:1.5;margin:2px 0 0;color:#3E4134}.wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.wd-grid.rtl{direction:rtl}.wd-w{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;border-radius:16px;padding:12px 8px 10px;background:var(--card,#FFFDF8);box-shadow:0 0 0 1px rgba(31,36,24,.08);color:#1F2418;cursor:pointer;font:inherit;text-align:center}.wd-o{font-size:24px;line-height:1.3}.wd-o.he,.wd-lem.he{font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif}.wd-o.gr,.wd-lem.gr{font-family:"Gentium Plus","SBL Greek",Georgia,"Times New Roman",serif}.wd-t{font-size:12.5px;font-style:italic;color:#6A6E5E}.wd-g{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16px;font-weight:700;line-height:1.2}.wd-s{font-size:11px;font-weight:800;color:#3D5A36;letter-spacing:.3px}.wd-hero{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px;border-radius:24px;background:linear-gradient(160deg,#EEF3E6,#F8F4E8)}.wd-lem{font-size:44px;line-height:1.2}.wd-tr{font-style:italic;color:#5E6252;font-size:16px}.st-h2{font-weight:800;color:var(--accent);letter-spacing:.4px}.wd-def{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16.5px;line-height:1.55;color:#1F2418}.wd-ref{font-weight:700}.wd-credit{line-height:1.45;font-size:11.5px}[data-theme=dark] .wd-w{background:#262A1F;color:#ECE6D6;box-shadow:0 0 0 1px #3A3F31}[data-theme=dark] .wd-t{color:#B5B09F}[data-theme=dark] .wd-s{color:#A8C49B}[data-theme=dark] .wd-hero{background:linear-gradient(160deg,#263022,#2C2A20)}[data-theme=dark] .wd-def,[data-theme=dark] .wd-verse{color:#ECE6D6}[data-theme=dark] .wd-tr{color:#C9C3B2}';document.head.appendChild(st);
+})();
+
+/* ===== Cross references: Treasury of Scripture Knowledge via OpenBible.info (CC BY) ===== */
+var XR={b:{},err:{}};
+try{Object.assign(ES,{"CROSS-REFS":"REFERENCIAS","Cross references":"Referencias cruzadas","Other verses that speak to this one. Tap a verse to read it in its chapter.":"Otros versículos que hablan de este. Toca un versículo para leerlo en su capítulo.","Opening cross references…":"Abriendo referencias cruzadas…","Cross references need an internet connection the first time.":"Las referencias cruzadas necesitan conexión a internet la primera vez.","No cross references for this verse.":"No hay referencias cruzadas para este versículo.","Cross references from OpenBible.info (CC BY), built mainly on the Treasury of Scripture Knowledge (19th century, public domain). Most-used links first.":"Referencias cruzadas de OpenBible.info (CC BY), basadas sobre todo en el Tesoro del Conocimiento Bíblico (siglo XIX, dominio público). Primero los enlaces más usados.","See the original words":"Ver las palabras originales","See cross references":"Ver referencias cruzadas"});}catch(e){}
+function xrBook(b){if(XR.b[b]&&XR.b[b]!=='l')return XR.b[b];if(XR.b[b]==='l')return null;XR.b[b]='l';delete XR.err[b];
+ wdGet('xref/'+b+'.json').then(function(d){XR.b[b]=d;if(V.name==='vxref')render();}).catch(function(){delete XR.b[b];XR.err[b]=1;if(V.name==='vxref')render();});return null;}
+function xrParse(r){var m=r.match(/^(\w+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/);if(!m)return null;return {b:m[1],c:+m[2],v:+m[3],c2:m[4]?+m[4]:+m[2],v2:m[5]?+m[5]:+m[3]};}
+function xrLabel(x){var n=T(bookName(x.b)[1])+' '+x.c+':'+x.v;if(x.c2!==x.c)n+='–'+x.c2+':'+x.v2;else if(x.v2!==x.v)n+='–'+x.v2;return n;}
+function xrText(x){var t=[],c=x.c,v=x.v,k=0;while(k<3){var s=wdText(x.b,c,v);if(!s)break;t.push(s);k++;if(c===x.c2&&v>=x.v2)break;v++;if(!wdText(x.b,c,v)){c++;v=1;}if(c>x.c2)break;}var more=!(c===x.c2&&v>=x.v2)&&k>=3;return t.join(' ')+(more?' …':'');}
+function vVXref(){var b=V.p.b,c=+V.p.c,n=+V.p.n,ref=chapName(b,c)+':'+n;
+ var top=wdTop('<button class="icon-btn flat" data-a="openCh" data-b="'+esc(b)+'" data-c="'+c+'" data-v="'+n+'" aria-label="'+T('Back')+'">'+ic(I.back,{w:2})+'</button>',T('Cross references'));
+ var head='<div class="stack gap6"><span class="small" style="font-weight:800;color:var(--accent);letter-spacing:.4px">'+esc(ref)+'</span><h1 class="serif" style="font-size:26px;font-weight:800;margin:0;line-height:1.1">'+T('Cross references')+'</h1><p class="serif wd-verse">'+esc(wdText(b,c,n))+'</p><span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it in its chapter.')+'</span></div>';
+ var d=xrBook(b);
+ if(!d)return '<div class="stack gap14">'+top+head+(XR.err[b]?'<section class="pf-sec"><p class="bg-p">'+T('Cross references need an internet connection the first time.')+'</p><button class="btn" data-a="xrRetry">'+T('Try again')+'</button></section>':libWait(T('Opening cross references…')))+'</div>';
+ var L=((d[c]||{})[n]||[]).map(xrParse).filter(Boolean);
+ var list=L.length?L.map(function(x){return '<button class="xr-row" data-a="openCh" data-b="'+x.b+'" data-c="'+x.c+'" data-v="'+x.v+'"><b class="xr-ref">'+esc(xrLabel(x))+'</b><span class="xr-t">'+esc(xrText(x))+'</span></button>';}).join(''):'<p class="muted">'+T('No cross references for this verse.')+'</p>';
+ var links='<div class="row gap8" style="flex-wrap:wrap"><button class="btn btn-ghost sm" data-a="xrWords" data-b="'+esc(b)+'" data-c="'+c+'" data-n="'+n+'">'+T('See the original words')+'</button></div>';
+ return '<div class="stack gap14" style="padding-bottom:30px">'+top+head+'<div class="stack gap8">'+list+'</div>'+links+'<p class="small muted wd-credit">'+T('Cross references from OpenBible.info (CC BY), built mainly on the Treasury of Scripture Knowledge (19th century, public domain). Most-used links first.')+'</p></div>';}
+A.vXref=function(t){var v=R.verses[+t.dataset.i];overlay.innerHTML='';UI.vsel=null;go('vxref',{b:R.b,c:R.c,n:v.n});window.scrollTo(0,0);};
+A.xrWords=function(t){go('vwords',{b:t.dataset.b,c:+t.dataset.c,n:+t.dataset.n});window.scrollTo(0,0);};
+A.xrOpen=function(t){go('vxref',{b:t.dataset.b,c:+t.dataset.c,n:+t.dataset.n});window.scrollTo(0,0);};
+A.xrRetry=function(){XR.err={};render();};
+(function(){
+ var _p=vPill;vPill=function(){_p.apply(this,arguments);try{var i=UI.vsel;if(i==null||!R||!R.verses||!R.verses[i])return;var h=overlay.innerHTML,k=h.indexOf('<button data-a="vHlOpen"');if(k<0||h.indexOf('data-a="vXref"')>=0)return;
+  overlay.innerHTML=h.slice(0,k)+'<button data-a="vXref" data-i="'+i+'" style="border:none;background:transparent;color:#FBF6EF;font-weight:800;font-size:11.5px;letter-spacing:.6px;padding:8px 9px;white-space:nowrap">'+T('CROSS-REFS')+'</button>'+h.slice(k);}catch(e){AB.err(e)}};
+ var _w=vVWords;vVWords=function(){var h=_w.apply(this,arguments),b=V.p.b,c=+V.p.c,n=+V.p.n;var btn='<button class="btn btn-ghost sm" style="align-self:flex-start" data-a="xrOpen" data-b="'+esc(b)+'" data-c="'+c+'" data-n="'+n+'">'+T('See cross references')+'</button>';var k=h.lastIndexOf('<p class="small muted wd-credit">');return k<0?h:h.slice(0,k)+btn+h.slice(k);};
+ var _l=navLabel;navLabel=function(e){try{if(e&&e.name==='vxref')return chapName(e.p.b,+e.p.c)+':'+e.p.n;}catch(x){}return _l(e);};
+ var _n=navHl;navHl=function(n){return n==='vxref'?'bible':_n(n);};
+ var st=document.createElement('style');st.textContent='.xr-row{display:flex;flex-direction:column;gap:4px;text-align:left;border:none;border-radius:16px;padding:12px 14px;background:var(--card,#FFFDF8);box-shadow:0 0 0 1px rgba(31,36,24,.08);color:#1F2418;cursor:pointer;font:inherit}.xr-ref{font-size:13px;font-weight:800;color:#3D5A36;letter-spacing:.2px}.xr-t{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16.5px;line-height:1.45}[data-theme=dark] .xr-row{background:#262A1F;color:#ECE6D6;box-shadow:0 0 0 1px #3A3F31}[data-theme=dark] .xr-ref{color:#A8C49B}';document.head.appendChild(st);
 })();
 
 
