@@ -27233,6 +27233,23 @@ A.xrRetry=function(){XR.err={};render();};
  var st=document.createElement('style');st.textContent='.xr-row{display:flex;flex-direction:column;gap:4px;text-align:left;border:none;border-radius:16px;padding:12px 14px;background:var(--card,#FFFDF8);box-shadow:0 0 0 1px rgba(31,36,24,.08);color:#1F2418;cursor:pointer;font:inherit}.xr-ref{font-size:13px;font-weight:800;color:#3D5A36;letter-spacing:.2px}.xr-t{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16.5px;line-height:1.45}[data-theme=dark] .xr-row{background:#262A1F;color:#ECE6D6;box-shadow:0 0 0 1px #3A3F31}[data-theme=dark] .xr-ref{color:#A8C49B}';document.head.appendChild(st);
 })();
 
+/* ===== Chapter outlines and study notes, written for Abide from the Bible text (labeled as notes, not Scripture) ===== */
+var CN={books:['JHN'],d:{},err:{}};
+try{Object.assign(ES,{"OUTLINE":"BOSQUEJO","STUDY NOTES":"NOTAS DE ESTUDIO","Outline and study notes":"Bosquejo y notas de estudio","Notes written for Abide from the Bible text. They are helps for reading, not Scripture.":"Notas escritas para Abide a partir del texto bíblico. Son ayudas para leer, no Escritura.","Opening the notes…":"Abriendo las notas…","The notes need an internet connection the first time.":"Las notas necesitan conexión a internet la primera vez."});}catch(e){}
+function cnHas(b){return CN.books.indexOf(b)>=0;}
+function cnLoad(b,cb){if(CN.d[b]){cb(CN.d[b]);return;}wdGet('notes/'+b+'.json').then(function(d){CN.d[b]=d;cb(d);}).catch(function(){cb(null);});}
+function cnHtml(b,c,d){var x=d&&d[c];if(!x)return '';var es=LANG()==='es';
+ var o=(x.o||[]).map(function(s){return '<button class="cn-o" data-a="openCh" data-b="'+b+'" data-c="'+c+'" data-v="'+s[0]+'"><span class="cn-v">'+s[0]+(s[1]>s[0]?'–'+s[1]:'')+'</span><span>'+esc(es?s[3]:s[2])+'</span></button>';}).join('');
+ var n=(x.n||[]).map(function(s){return '<div class="cn-n"><button class="cn-vb" data-a="openCh" data-b="'+b+'" data-c="'+c+'" data-v="'+s[0]+'">v. '+s[0]+'</button><p>'+esc(es?s[2]:s[1])+'</p></div>';}).join('');
+ return '<span class="small st-h2">'+T('OUTLINE')+'</span><div class="stack" style="gap:2px">'+o+'</div><span class="small st-h2" style="margin-top:6px">'+T('STUDY NOTES')+'</span><div class="stack gap8">'+n+'</div><p class="small muted cn-foot">'+T('Notes written for Abide from the Bible text. They are helps for reading, not Scripture.')+'</p>';}
+function cnFill(b,c){var box=el('cnotes');if(!box)return;cnLoad(b,function(d){var box2=el('cnotes');if(!box2||!R||R.b!==b||+R.c!==+c)return;box2.innerHTML=d?cnHtml(b,c,d):'<p class="small muted">'+T('The notes need an internet connection the first time.')+'</p>';});}
+(function(){
+ var _v=vReader;vReader=function(){var h=_v.apply(this,arguments),b=V.p.b,c=+V.p.c;if(!cnHas(b))return h;
+  var card='<section id="cnotes" class="cn-card stack gap8">'+libWait(T('Opening the notes…'))+'</section>';
+  var i=h.indexOf('<div class="audiobar">');var j=i<0?h.length:h.lastIndexOf('</div>',i);setTimeout(function(){cnFill(b,c);},30);return h.slice(0,j)+card+h.slice(j);};
+ var st=document.createElement('style');st.textContent='.cn-card{margin-top:18px;padding:16px;border-radius:22px;background:var(--card,#FFFDF8);box-shadow:0 0 0 1.5px #E3DCC8}.cn-o{display:flex;gap:10px;align-items:baseline;text-align:left;border:none;background:transparent;padding:6px 2px;font:inherit;color:#1F2418;cursor:pointer;border-bottom:1px dashed #E3DCC8}.cn-o span:last-child{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:17px;font-weight:700}.cn-v{flex:none;min-width:48px;font-size:12px;font-weight:800;color:#3D5A36}.cn-n{display:flex;gap:10px;align-items:flex-start}.cn-n p{margin:0;font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16.5px;line-height:1.5;color:#1F2418}.cn-vb{flex:none;border:none;border-radius:999px;background:#EEF3E6;color:#3D5A36;font-weight:800;font-size:12px;padding:4px 9px;cursor:pointer}.cn-foot{margin:4px 0 0;font-style:italic}[data-theme=dark] .cn-card{background:#262A1F;box-shadow:0 0 0 1.5px #3A3F31}[data-theme=dark] .cn-o,[data-theme=dark] .cn-n p{color:#ECE6D6}[data-theme=dark] .cn-o{border-color:#3A3F31}[data-theme=dark] .cn-v{color:#A8C49B}[data-theme=dark] .cn-vb{background:#33402C;color:#CFE0C3}';document.head.appendChild(st);
+})();
+
 
 applyLang();
 render();
