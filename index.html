@@ -27250,6 +27250,28 @@ function cnFill(b,c){var box=el('cnotes');if(!box)return;cnLoad(b,function(d){va
  var st=document.createElement('style');st.textContent='.cn-card{margin-top:18px;padding:16px;border-radius:22px;background:var(--card,#FFFDF8);box-shadow:0 0 0 1.5px #E3DCC8}.cn-o{display:flex;gap:10px;align-items:baseline;text-align:left;border:none;background:transparent;padding:6px 2px;font:inherit;color:#1F2418;cursor:pointer;border-bottom:1px dashed #E3DCC8}.cn-o span:last-child{font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:17px;font-weight:700}.cn-v{flex:none;min-width:48px;font-size:12px;font-weight:800;color:#3D5A36}.cn-n{display:flex;gap:10px;align-items:flex-start}.cn-n p{margin:0;font-family:Alegreya,AlegreyaFallback,Georgia,serif;font-size:16.5px;line-height:1.5;color:#1F2418}.cn-vb{flex:none;border:none;border-radius:999px;background:#EEF3E6;color:#3D5A36;font-weight:800;font-size:12px;padding:4px 9px;cursor:pointer}.cn-foot{margin:4px 0 0;font-style:italic}[data-theme=dark] .cn-card{background:#262A1F;box-shadow:0 0 0 1.5px #3A3F31}[data-theme=dark] .cn-o,[data-theme=dark] .cn-n p{color:#ECE6D6}[data-theme=dark] .cn-o{border-color:#3A3F31}[data-theme=dark] .cn-v{color:#A8C49B}[data-theme=dark] .cn-vb{background:#33402C;color:#CFE0C3}';document.head.appendChild(st);
 })();
 
+/* ===== Two versions for cross references: the original (KJV/ASV or RV1909) or a modern translation (BSB / Biblia en Español Sencillo) ===== */
+var MD={b:{}};
+try{Object.assign(ES,{"Original":"Original","Modern":"Moderna","Modern English: Berean Standard Bible (public domain).":"Español moderno: La Biblia en Español Sencillo © 2018 AudioBiblia.org / Irma Flores, CC BY 4.0.","Read in:":"Leer en:"});}catch(e){}
+function mdLang(){return LANG()==='es'?'es':'en';}
+function mdMode(){try{return (S.xrMode==='mod')?'mod':'orig';}catch(e){return 'orig';}}
+function mdBook(b){var k=mdLang()+'/'+b;if(MD.b[k]&&MD.b[k]!=='l')return MD.b[k];if(MD.b[k]==='l')return null;MD.b[k]='l';
+ wdGet('modern/'+k+'.json').then(function(d){MD.b[k]=d;if(V.name==='vxref')render();}).catch(function(){delete MD.b[k];});return null;}
+function mdVerse(b,c,v){var d=mdBook(b);if(!d)return null;return ((d[c]||{})[v])||'';}
+function mdRange(x){var t=[],c=x.c,v=x.v,k=0;while(k<3){var s=mdVerse(x.b,c,v);if(s===null)return null;if(!s)break;t.push(s);k++;if(c===x.c2&&v>=x.v2)break;v++;if(!mdVerse(x.b,c,v)){c++;v=1;}if(c>x.c2)break;}var more=!(c===x.c2&&v>=x.v2)&&k>=3;return t.join(' ')+(more?' …':'');}
+A.xrMode=function(t){S.xrMode=t.dataset.m;save();render();};
+(function(){
+ var _t=xrText;xrText=function(x){if(mdMode()==='mod'){var m=mdRange(x);if(m)return m;}return _t(x);};
+ var _v=vVXref;vVXref=function(){var h=_v.apply(this,arguments),b=V.p.b,c=+V.p.c,n=+V.p.n,mod=mdMode()==='mod';
+  if(mod){var mv=mdVerse(b,c,n);if(mv){var o='<p class="serif wd-verse">'+esc(wdText(b,c,n))+'</p>';var k=h.indexOf(o);if(k>=0)h=h.slice(0,k)+'<p class="serif wd-verse">'+esc(mv)+'</p>'+h.slice(k+o.length);}}
+  var orig=LANG()==='es'?'RV1909':(typeof enTr==='function'?enTr():'KJV'),modn=LANG()==='es'?'BES':'BSB';
+  var seg='<div class="md-seg" role="group" aria-label="'+T('Read in:')+'"><button class="'+(mod?'':'on')+'" data-a="xrMode" data-m="orig" aria-pressed="'+(!mod)+'">'+T('Original')+' · '+orig+'</button><button class="'+(mod?'on':'')+'" data-a="xrMode" data-m="mod" aria-pressed="'+mod+'">'+T('Modern')+' · '+modn+'</button></div>';
+  var m='<span class="small muted">'+T('Other verses that speak to this one. Tap a verse to read it in its chapter.')+'</span>',i=h.indexOf(m);if(i>=0)h=h.slice(0,i+m.length)+seg+h.slice(i+m.length);
+  if(mod){var j=h.lastIndexOf('<p class="small muted wd-credit">');if(j>=0)h=h.slice(0,j)+'<p class="small muted wd-credit">'+T('Modern English: Berean Standard Bible (public domain).')+'</p>'+h.slice(j);}
+  return h;};
+ var st=document.createElement('style');st.textContent='.md-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EEF3E6;margin-top:6px;align-self:flex-start}.md-seg button{border:none;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;background:transparent;color:#3D5A36;cursor:pointer}.md-seg button.on{background:#3D5A36;color:#FBF6EF}[data-theme=dark] .md-seg{background:#2C3626}[data-theme=dark] .md-seg button{color:#CFE0C3}[data-theme=dark] .md-seg button.on{background:#A8C49B;color:#1F2418}';document.head.appendChild(st);
+})();
+
 
 applyLang();
 render();
