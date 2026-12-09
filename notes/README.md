@@ -4,4 +4,4 @@ Written for Abide from the Bible text (KJV/ASV and RV1909), in English and Spani
 
 Format: `{chapter: {o: [[from, to, EN title, ES title]], n: [[verse, EN note, ES note]]}}`
 
-Books done: Genesis, Exodus, Matthew, Mark, Luke, John, Acts, Romans, Galatians, Ephesians, Philippians.
+Books done: Genesis, Exodus, Matthew, Mark, Luke, John, Acts, Romans, Galatians, Ephesians, Philippians, James, 1 Peter, 1 John.
