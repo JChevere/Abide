@@ -27235,7 +27235,7 @@ A.xrRetry=function(){XR.err={};render();};
 })();
 
 /* ===== Chapter outlines and study notes, written for Abide from the Bible text (labeled as notes, not Scripture) ===== */
-var CN={books:['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','1KI','2KI','1CH','2CH','EZR','NEH','EST','JOB','ECC','SNG','DAN','JON','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'],d:{},err:{}};
+var CN={books:['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','1KI','2KI','1CH','2CH','EZR','NEH','EST','JOB','PSA','PRO','ECC','SNG','DAN','JON','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'],d:{},err:{}};
 try{Object.assign(ES,{"OUTLINE":"BOSQUEJO","STUDY NOTES":"NOTAS DE ESTUDIO","Outline and study notes":"Bosquejo y notas de estudio","Notes written for Abide from the Bible text. They are helps for reading, not Scripture.":"Notas escritas para Abide a partir del texto bíblico. Son ayudas para leer, no Escritura.","Opening the notes…":"Abriendo las notas…","The notes need an internet connection the first time.":"Las notas necesitan conexión a internet la primera vez."});}catch(e){}
 function cnHas(b){return CN.books.indexOf(b)>=0;}
 function cnLoad(b,cb){if(CN.d[b]){cb(CN.d[b]);return;}wdGet('notes/'+b+'.json').then(function(d){CN.d[b]=d;cb(d);}).catch(function(){cb(null);});}
@@ -27243,7 +27243,7 @@ function cnHtml(b,c,d){var x=d&&d[c];if(!x)return '';var es=LANG()==='es';
  var o=(x.o||[]).map(function(s){return '<button class="cn-o" data-a="openCh" data-b="'+b+'" data-c="'+c+'" data-v="'+s[0]+'"><span class="cn-v">'+s[0]+(s[1]>s[0]?'–'+s[1]:'')+'</span><span>'+esc(es?s[3]:s[2])+'</span></button>';}).join('');
  var n=(x.n||[]).map(function(s){return '<div class="cn-n"><button class="cn-vb" data-a="openCh" data-b="'+b+'" data-c="'+c+'" data-v="'+s[0]+'">v. '+s[0]+'</button><p>'+esc(es?s[2]:s[1])+'</p></div>';}).join('');
  return '<span class="small st-h2">'+T('OUTLINE')+'</span><div class="stack" style="gap:2px">'+o+'</div><span class="small st-h2" style="margin-top:6px">'+T('STUDY NOTES')+'</span><div class="stack gap8">'+n+'</div><p class="small muted cn-foot">'+T('Notes written for Abide from the Bible text. They are helps for reading, not Scripture.')+'</p>';}
-function cnFill(b,c){var box=el('cnotes');if(!box)return;cnLoad(b,function(d){var box2=el('cnotes');if(!box2||!R||R.b!==b||+R.c!==+c)return;box2.innerHTML=d?cnHtml(b,c,d):'<p class="small muted">'+T('The notes need an internet connection the first time.')+'</p>';});}
+function cnFill(b,c){var box=el('cnotes');if(!box)return;cnLoad(b,function(d){var box2=el('cnotes');if(!box2||!R||R.b!==b||+R.c!==+c)return;if(d&&!d[String(c)]){box2.remove();return;}box2.innerHTML=d?cnHtml(b,c,d):'<p class="small muted">'+T('The notes need an internet connection the first time.')+'</p>';});}
 (function(){
  var _v=vReader;vReader=function(){var h=_v.apply(this,arguments),b=V.p.b,c=+V.p.c;if(!cnHas(b))return h;
   var card='<section id="cnotes" class="cn-card stack gap8">'+libWait(T('Opening the notes…'))+'</section>';
