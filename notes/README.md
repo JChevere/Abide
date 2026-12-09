@@ -4,4 +4,4 @@ Written for Abide from the Bible text (KJV/ASV and RV1909), in English and Spani
 
 Format: `{chapter: {o: [[from, to, EN title, ES title]], n: [[verse, EN note, ES note]]}}`
 
-Books done: Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, Ruth, 1 and 2 Samuel, 1 and 2 Kings, 1 and 2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms 1–41 (Book I), Proverbs, Ecclesiastes, Song of Solomon, Daniel, Jonah, and the whole New Testament (Matthew to Revelation).
+Books done: Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, Ruth, 1 and 2 Samuel, 1 and 2 Kings, 1 and 2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms 1–72 (Books I–II), Proverbs, Ecclesiastes, Song of Solomon, Daniel, Jonah, and the whole New Testament (Matthew to Revelation).
