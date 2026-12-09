@@ -27235,7 +27235,7 @@ A.xrRetry=function(){XR.err={};render();};
 })();
 
 /* ===== Chapter outlines and study notes, written for Abide from the Bible text (labeled as notes, not Scripture) ===== */
-var CN={books:['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','EST','DAN','JON','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'],d:{},err:{}};
+var CN={books:['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','1KI','2KI','EST','DAN','JON','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'],d:{},err:{}};
 try{Object.assign(ES,{"OUTLINE":"BOSQUEJO","STUDY NOTES":"NOTAS DE ESTUDIO","Outline and study notes":"Bosquejo y notas de estudio","Notes written for Abide from the Bible text. They are helps for reading, not Scripture.":"Notas escritas para Abide a partir del texto bíblico. Son ayudas para leer, no Escritura.","Opening the notes…":"Abriendo las notas…","The notes need an internet connection the first time.":"Las notas necesitan conexión a internet la primera vez."});}catch(e){}
 function cnHas(b){return CN.books.indexOf(b)>=0;}
 function cnLoad(b,cb){if(CN.d[b]){cb(CN.d[b]);return;}wdGet('notes/'+b+'.json').then(function(d){CN.d[b]=d;cb(d);}).catch(function(){cb(null);});}
