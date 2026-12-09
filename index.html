@@ -27475,6 +27475,47 @@ A.fcMem=function(t){var v=R.verses[+t.dataset.i],k=vkey(v.n),vv=MVV();if(vv[k]){
 (function(){var _l=navLabel;navLabel=function(e){try{if(e&&e.name==='mvault')return T('Verse Vault');}catch(x){}return _l(e);};})();
 (function(){var st=document.createElement('style');st.textContent='.fc-seg button{font-size:13px;min-width:0}.fc-let{margin:0;font:600 20px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.5px;word-spacing:4px;color:#1F2418}[data-theme=dark] .fc-let{color:#EDEADF}';document.head.appendChild(st);})();
 
+/* ---------- Reader Mode: just the text ---------- */
+(function(o){for(var k in o)if(ES[k]==null)ES[k]=o[k];})({'Reader mode':'Modo lectura','Done':'Listo','Text settings':'Ajustes del texto','Verse numbers':'Números de versículo','Flowing paragraphs':'Párrafos continuos','Verses run together like a book.':'Los versículos corren juntos como en un libro.','Highlights and notes':'Resaltados y notas','Text size':'Tamaño del texto','Page color':'Color de la página','Keep the screen on while reading':'Mantener la pantalla encendida al leer','Only the words of Scripture. Tap Aa for text settings.':'Solo las palabras de la Escritura. Toca Aa para ajustar el texto.'});
+function RM(){var B=S.bible;if(!B.rm)B.rm={on:false,nums:true,flow:false,marks:true,wake:true};return B.rm;}
+function rmActive(){return V.name==='reader'&&RM().on;}
+var RMW=null;
+function rmWake(on){try{if(on&&RM().wake&&navigator.wakeLock&&!RMW&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(w){RMW=w;w.addEventListener('release',function(){RMW=null;});}).catch(function(){});}else if(!on&&RMW){RMW.release();RMW=null;}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&rmActive())rmWake(true);});
+function rmApply(){var on=rmActive(),m=RM(),cl=document.body.classList;cl.toggle('rmode',on);cl.toggle('rm-nonum',on&&!m.nums);cl.toggle('rm-flow',on&&m.flow);cl.toggle('rm-nomarks',on&&!m.marks);
+ var bar=el('rmbar');if(!on){if(bar)bar.remove();rmWake(false);return;}
+ if(!bar){bar=document.createElement('div');bar.id='rmbar';document.body.appendChild(bar);}
+ bar.innerHTML='<button data-a="rmSet" aria-label="'+T('Text settings')+'">Aa</button><b class="serif">'+esc(R?T(bookName(R.b)[1])+' '+R.c:'')+'</b><button data-a="rmOff" class="rm-done">'+T('Done')+'</button>';
+ bar.classList.remove('hid');rmWake(true);}
+(function(){var _b=bjLayout;bjLayout=function(){return rmActive()?'read':_b();};})();
+(function(){var _r=render;render=function(){_r.apply(this,arguments);try{rmApply();}catch(e){AB.err(e)}};})();
+(function(){var _r=rRender;rRender=function(){_r.apply(this,arguments);try{rmApply();}catch(e){}};})();
+A.rmOn=function(){RM().on=true;save();render();window.scrollTo(0,0);if(!S.bible.rmSeen){S.bible.rmSeen=1;save();toast(T('Only the words of Scripture. Tap Aa for text settings.'));}};
+A.rmOff=function(){RM().on=false;save();overlay.innerHTML='';render();};
+function rmSheet(){var m=RM(),tn=bjTone();var tog=function(k,lbl,sub){return '<label class="row between lp-tog"><span class="stack" style="gap:1px"><span>'+T(lbl)+'</span>'+(sub?'<span class="small muted" style="font-weight:400">'+T(sub)+'</span>':'')+'</span><input type="checkbox" data-a="rmTog" data-k="'+k+'"'+(m[k]?' checked':'')+'></label>';};
+ sheet('<div class="stack gap10"><h2 class="serif" style="font-size:22px;font-weight:800;margin:0">'+T('Text settings')+'</h2>'+
+ '<span class="cal-k">'+T('Text size')+'</span><div class="row gap10" style="align-items:center"><button class="btn btn-ghost" style="flex:1;font-size:15px" data-a="rmFs" data-d="-1">A−</button><b style="min-width:44px;text-align:center">'+S.bible.size+'</b><button class="btn btn-ghost" style="flex:1;font-size:20px" data-a="rmFs" data-d="1">A+</button></div>'+
+ '<span class="cal-k">'+T('Page color')+'</span><div class="row gap10">'+BJ_TONES.map(function(x){var on=x[0]===tn;return '<button class="bj-tone'+(on?' on':'')+'" data-a="rmTone" data-id="'+x[0]+'" aria-pressed="'+on+'"><i style="background:'+x[2]+'"></i>'+esc(T(x[1]))+'</button>';}).join('')+'</div>'+
+ tog('nums','Verse numbers')+tog('flow','Flowing paragraphs','Verses run together like a book.')+tog('marks','Highlights and notes')+(('wakeLock' in navigator)?tog('wake','Keep the screen on while reading'):'')+'</div>');}
+A.rmSet=function(){rmSheet();};
+A.rmTog=function(t){var m=RM();m[t.dataset.k]=!!t.checked;save();if(t.dataset.k==='wake'){rmWake(false);}rmApply();if(t.dataset.k==='wake')rmWake(true);};
+A.rmFs=function(t){var d=+t.dataset.d;S.bible.size=Math.max(15,Math.min(27,S.bible.size+d*2));save();var r=el('rdr');if(r)r.style.fontSize=S.bible.size+'px';rmSheet();};
+A.rmTone=function(t){S.bible.tone=t.dataset.id;save();rRender();rmSheet();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rmActive()&&!overlay.innerHTML)A.rmOff();});
+(function(){var y0=0;window.addEventListener('scroll',function(){var b=el('rmbar');if(!b)return;var y=window.scrollY;if(y>y0+12&&y>80)b.classList.add('hid');else if(y<y0-12||y<80)b.classList.remove('hid');y0=y;},{passive:true});})();
+/* toolbar chip */
+(function(){var _v=vReader;vReader=function(){var h=_v.apply(this,arguments);var k=h.indexOf('<button class="chip" data-a="bIntro"');if(k<0)k=h.indexOf('data-a="bjPage"')>=0?h.lastIndexOf('<button',h.indexOf('data-a="bjPage"')):-1;if(k<0)return h;
+ return h.slice(0,k)+'<button class="chip" data-a="rmOn" style="flex:none;gap:6px;min-height:38px;font-weight:700">'+ic('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',{s:16,w:2})+' '+T('Reader mode')+'</button>'+h.slice(k);};})();
+(function(){var st=document.createElement('style');st.textContent=
+'body.rmode #app>.stack>*:not(.bj-page),body.rmode nav.crumbs,body.rmode #chrome,body.rmode #bjtabs,body.rmode .bj-pg,body.rmode .tabbar,body.rmode #tabs,body.rmode .tabwrap{display:none!important}'+
+'body.rmode #app{padding-top:64px}body.rmode .bj-page{box-shadow:none}body.rmode .bj-head{justify-content:center}'+
+'#rmbar{position:fixed;top:0;left:0;right:0;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:rgba(251,248,242,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06);transition:transform .25s}#rmbar.hid{transform:translateY(-110%)}'+
+'#rmbar b{font-size:17px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rmbar button{flex:none;min-width:44px;height:40px;border-radius:12px;border:none;background:rgba(0,0,0,.05);color:inherit;font:700 16px/1 inherit;font-family:Georgia,serif;padding:0 12px}#rmbar .rm-done{font-family:inherit;font-size:15px;background:#6B2D5C;color:#fff}'+
+'[data-theme=dark] #rmbar{background:rgba(30,33,26,.92);border-color:rgba(255,255,255,.08);color:#EDEADF}[data-theme=dark] #rmbar button{background:rgba(255,255,255,.08)}'+
+'body.rm-nonum #rdr p.vs>sup{display:none}body.rm-flow #rdr p.vs{display:inline;margin:0;padding:2px 0;border-radius:4px}body.rm-flow #rdr p.vs>sup{margin-left:.25em}body.rm-flow #rdr p.vs::after{content:" "}'+
+'body.rm-nomarks #rdr p.vs{background:none!important;color:inherit!important}body.rm-nomarks #rdr [data-a=vNoteOpen]{display:none!important}';
+document.head.appendChild(st);})();
+
 
 applyLang();
 render();
